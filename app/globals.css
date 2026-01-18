@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Radical Dark Mode - Black & White Only */
+  --black: #000000;
+  --white: #FFFFFF;
+  --gray: #333333;
+  --light-gray: #666666;
+
+  /* Semantic */
+  --background: var(--black);
+  --foreground: var(--white);
+  --primary: var(--white);
+  --secondary: var(--gray);
+  --accent: var(--white);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-black: var(--black);
+  --color-white: var(--white);
+  --color-gray: var(--gray);
+  --color-light-gray: var(--light-gray);
+  /* Legacy color mappings for existing components */
+  --color-sand: var(--gray);
+  --color-clay: var(--light-gray);
+  --color-olive: var(--white);
+  --color-earth: var(--black);
+  --color-cream: var(--white);
+  --color-terracotta: var(--light-gray);
+  --font-sans: var(--font-heebo);
+  --font-heading: var(--font-secular);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-heebo), Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-secular), var(--font-heebo), sans-serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--white);
+}
+
+/* Button base styles - hover effect: lift up + shadow below */
+.btn-primary {
+  @apply bg-black text-white border border-white px-6 py-3 font-medium transition-all duration-300;
+}
+
+.btn-primary:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 8px 0px #808080;
+}
+
+.btn-secondary {
+  @apply bg-black text-white border border-white px-6 py-3 font-medium transition-all duration-300;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 8px 0px #808080;
+}
+
+/* Section spacing */
+.section-padding {
+  @apply py-16 md:py-24 px-4 md:px-8;
+}
+
+/* Container */
+.container-custom {
+  @apply max-w-6xl mx-auto;
 }

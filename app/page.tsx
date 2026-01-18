@@ -1,65 +1,92 @@
-import Image from "next/image";
+import Hero from '@/components/Hero';
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Hero />
+
+      {/* Services Summary */}
+      <section className="section-padding bg-black">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <span className="inline-block text-white/70 font-medium mb-4">השירותים</span>
+            <h2 className="text-3xl md:text-4xl font-heading text-white mb-4">
+              בחר/י את הדרך שמתאימה לך
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            {/* Studio Card */}
+            <div className="border border-white/20 rounded-2xl p-6 transition-colors hover:border-white/40">
+              <div className="w-12 h-12 border border-white/20 rounded-xl flex items-center justify-center text-white mb-4">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-2">טיפול בסטודיו</h3>
+              <p className="text-white/70 mb-4">פגישה אישית 1 על 1 בסטודיו באשקלון</p>
+              <Link href="/services" className="text-white font-medium hover:underline">
+                פרטים נוספים ←
+              </Link>
+            </div>
+
+            {/* Zoom Card */}
+            <div className="border border-white/20 rounded-2xl p-6 transition-colors hover:border-white/40">
+              <div className="w-12 h-12 border border-white/20 rounded-xl flex items-center justify-center text-white mb-4">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-2">טיפול בזום</h3>
+              <p className="text-white/70 mb-4">טיפול מרחוק מכל מקום בעולם</p>
+              <Link href="/services" className="text-white font-medium hover:underline">
+                פרטים נוספים ←
+              </Link>
+            </div>
+          </div>
+
+          <div className="text-center mt-8">
+            <Link href="/services" className="btn-secondary">
+              לכל השירותים
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* About Summary */}
+      <section className="section-padding bg-black border-t border-white/10">
+        <div className="container-custom">
+          <div className="max-w-3xl mx-auto text-center">
+            <span className="inline-block text-white/70 font-medium mb-4">אודות</span>
+            <h2 className="text-3xl md:text-4xl font-heading text-white mb-6">
+              מהנדס בניין שהפך למומחה תנועה
+            </h2>
+            <p className="text-lg text-white/70 leading-relaxed mb-8">
+              כמו שבונים בית עם יסודות חזקים, כך בונים גוף. הרקע שלי בהנדסה
+              נותן לי הבנה ייחודית של מערכות מורכבות - כולל הגוף האנושי.
+            </p>
+            <Link href="/about" className="btn-primary">
+              הסיפור המלא
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="section-padding bg-white text-black">
+        <div className="container-custom text-center">
+          <h2 className="text-3xl md:text-4xl font-heading mb-4">
+            מוכן/ה להתחיל?
+          </h2>
+          <p className="text-black/70 text-lg mb-8 max-w-xl mx-auto">
+            הצעד הראשון הוא תמיד הקשה ביותר. בוא/י נעשה אותו ביחד.
           </p>
+          <Link href="/booking" className="bg-white text-black border border-black px-8 py-4 font-medium text-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-[0px_8px_0px_#808080] inline-block">
+            קביעת פגישה ראשונה
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
