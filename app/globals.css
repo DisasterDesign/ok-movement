@@ -97,3 +97,30 @@ html {
 .container-custom {
   @apply max-w-6xl mx-auto;
 }
+
+/* Animated grid lines */
+@keyframes grid-horizontal {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(20px);
+  }
+}
+
+@keyframes grid-vertical {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(20px);
+  }
+}
+
+.animate-grid-horizontal {
+  animation: grid-horizontal 2s linear infinite;
+}
+
+.animate-grid-vertical {
+  animation: grid-vertical 3s linear infinite;
+}
