@@ -121,7 +121,7 @@ export default function Hero() {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse 50% 50% at center, transparent 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.95) 100%)',
+          background: 'radial-gradient(ellipse 50% 50% at center, transparent 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.76) 100%)',
         }}
       />
 
