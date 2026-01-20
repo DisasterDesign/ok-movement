@@ -65,7 +65,7 @@ export default function Hero() {
           playsInline
           className="w-full h-full object-cover"
         >
-          <source src="/hero_v2-compressed.mp4" type="video/mp4" />
+          <source src="/hero_v3-compressed.mp4" type="video/mp4" />
         </video>
       </div>
 
